@@ -1,0 +1,194 @@
+# Balanced v2 Configuration
+# Strategy: Late-stage, high-confidence entries with hold-to-settlement bias
+# Core Philosophy: Buy when settlement probability is high, exit only when risk increases
+
+[credentials]
+poly_private_key = ""
+poly_funder = ""
+gnosis_safe_proxy = false
+
+[mode]
+dry_run = true
+dry_run_initial_balance = 1000
+
+[execution]
+trade_size = 18
+
+[trading]
+allow_market_reentry = false
+
+[trading.buy_execution]
+order_type = "limit"
+pricing_strategy = "midpoint"
+slippage_cents = 1
+
+[trading.sell_execution]
+order_type = "market"
+pricing_strategy = "cross_spread"
+slippage_cents = 3
+
+# ============================================================================
+# BUY TRIGGERS - Three Parallel Engines
+# ============================================================================
+
+# ------------------------------------------------------------------------
+# CORE ENGINE - Main Volume Driver (BTC)
+# ------------------------------------------------------------------------
+[[trading.buy_triggers]]
+name = "CORE_BTC"
+market_types = ["15m", "1h", "4h"]
+assets = ["BTC"]
+time_left_min = 300
+time_left_max = 420
+price_min = 90
+price_max = 97
+rev_prob_max = 0.15
+require_price_above_target = true
+require_price_vs_prob_margin = true
+
+# ------------------------------------------------------------------------
+# CORE ENGINE - Main Volume Driver (SOL)
+# ------------------------------------------------------------------------
+[[trading.buy_triggers]]
+name = "CORE_SOL"
+market_types = ["15m", "1h", "4h"]
+assets = ["SOL"]
+time_left_min = 240
+time_left_max = 360
+price_min = 90
+price_max = 97
+rev_prob_max = 0.15
+require_price_above_target = true
+require_price_vs_prob_margin = true
+
+# ------------------------------------------------------------------------
+# CORE ENGINE - Main Volume Driver (XRP)
+# ------------------------------------------------------------------------
+[[trading.buy_triggers]]
+name = "CORE_XRP"
+market_types = ["15m", "1h", "4h"]
+assets = ["XRP"]
+time_left_min = 240
+time_left_max = 360
+price_min = 90
+price_max = 97
+rev_prob_max = 0.15
+require_price_above_target = true
+require_price_vs_prob_margin = true
+
+# ------------------------------------------------------------------------
+# CORE ENGINE - Main Volume Driver (ETH - Stricter)
+# ------------------------------------------------------------------------
+[[trading.buy_triggers]]
+name = "CORE_ETH"
+market_types = ["15m", "1h", "4h"]
+assets = ["ETH"]
+time_left_min = 240
+time_left_max = 300
+price_min = 90
+price_max = 97
+rev_prob_max = 0.12
+pct_change_min = 0.8
+require_price_above_target = true
+require_price_vs_prob_margin = true
+
+# ------------------------------------------------------------------------
+# VALUE ENGINE - Higher Payout, Controlled Risk (BTC)
+# ------------------------------------------------------------------------
+[[trading.buy_triggers]]
+name = "VALUE_BTC"
+market_types = ["15m", "1h", "4h"]
+assets = ["BTC"]
+time_left_min = 300
+time_left_max = 420
+price_min = 85
+price_max = 90
+rev_prob_max = 0.10
+pct_change_min = 1.0
+require_price_above_target = true
+require_price_vs_prob_margin = true
+
+# ------------------------------------------------------------------------
+# VALUE ENGINE - Higher Payout, Controlled Risk (SOL)
+# ------------------------------------------------------------------------
+[[trading.buy_triggers]]
+name = "VALUE_SOL"
+market_types = ["15m", "1h", "4h"]
+assets = ["SOL"]
+time_left_min = 300
+time_left_max = 420
+price_min = 85
+price_max = 90
+rev_prob_max = 0.10
+pct_change_min = 1.0
+require_price_above_target = true
+require_price_vs_prob_margin = true
+
+# ------------------------------------------------------------------------
+# LATE LOCK-IN ENGINE - Near-Certain Trades (BTC - Stricter)
+# ------------------------------------------------------------------------
+[[trading.buy_triggers]]
+name = "LATE_LOCKIN_BTC"
+market_types = ["15m", "1h", "4h"]
+assets = ["BTC"]
+time_left_min = 120
+time_left_max = 240
+price_min = 98
+price_max = 100
+rev_prob_max = 0.05
+require_price_above_target = true
+
+# ------------------------------------------------------------------------
+# LATE LOCK-IN ENGINE - Near-Certain Trades (Other Assets)
+# ------------------------------------------------------------------------
+[[trading.buy_triggers]]
+name = "LATE_LOCKIN_OTHER"
+market_types = ["15m", "1h", "4h"]
+assets = ["SOL", "ETH", "XRP"]
+time_left_min = 120
+time_left_max = 240
+price_min = 97
+price_max = 100
+rev_prob_max = 0.05
+require_price_above_target = true
+
+# ============================================================================
+# SELL TRIGGERS - Risk-Based Exits Only
+# ============================================================================
+
+# ------------------------------------------------------------------------
+# EXIT 1: Thesis Broken - Price Below Target
+# ------------------------------------------------------------------------
+[[trading.sell_triggers]]
+name = "THESIS_BROKEN"
+market_types = ["15m", "1h", "4h"]
+assets = ["BTC", "ETH", "SOL", "XRP"]
+require_price_below_target = true
+
+# ------------------------------------------------------------------------
+# EXIT 2: Reversal Probability Spike (BTC & SOL)
+# ------------------------------------------------------------------------
+[[trading.sell_triggers]]
+name = "REVERSAL_SPIKE_BTC_SOL"
+market_types = ["15m", "1h", "4h"]
+assets = ["BTC", "SOL"]
+rev_prob_min = 0.40
+
+# ------------------------------------------------------------------------
+# EXIT 2: Reversal Probability Spike (ETH & XRP - Earlier Exit)
+# ------------------------------------------------------------------------
+[[trading.sell_triggers]]
+name = "REVERSAL_SPIKE_ETH_XRP"
+market_types = ["15m", "1h", "4h"]
+assets = ["ETH", "XRP"]
+rev_prob_min = 0.32
+
+# ------------------------------------------------------------------------
+# EXIT 3: Catastrophic Stop-Loss (Tail Risk Protection)
+# ------------------------------------------------------------------------
+[[trading.sell_triggers]]
+name = "CATASTROPHIC_STOP"
+market_types = ["15m", "1h", "4h"]
+assets = ["BTC", "ETH", "SOL", "XRP"]
+time_left_min = 60
+stop_loss_cents = 20

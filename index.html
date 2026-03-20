@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polymarket Automated Trading System</title>
+    <meta name="description" content="Polymarket Automated Trading System - AI-powered crypto prediction market trading bot with real-time market analysis, configurable triggers, and automated execution." />
+    <meta property="og:title" content="Polymarket Automated Trading System" />
+    <meta property="og:description" content="AI-powered crypto prediction market trading bot with real-time market analysis, configurable triggers, and automated execution." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Polymarket Automated Trading System" />
+    <meta name="twitter:description" content="AI-powered crypto prediction market trading bot with real-time market analysis, configurable triggers, and automated execution." />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PolyTrader" />
+    <link rel="icon" type="image/png" href="https://files.catbox.moe/lj3rlh.png" />
+    <link rel="apple-touch-icon" href="https://files.catbox.moe/lj3rlh.png" />
+    <link rel="manifest" href="/manifest.json" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+# Canary mode uses the live execution path,
+# but every trade must pass the explicit rollout constraints below.
+
+[mode]
+mode = "canary"
+dry_run = false
+shadow = false
+canary = true
+
+[mode.canary_constraints]
+allowed_assets = ["BTC"]
+allowed_market_types = ["15m"]
+allowed_market_ids = []
+allowed_slugs = []
+max_concurrent_positions = 1
+max_total_exposure = 25
+max_trade_size = 5
+max_orders_per_minute = 2
+
+[execution]
+trade_size = 5
+trade_size_type = "fixed"
+trade_size_percent = 5
+# Polymarket connectivity is operator-managed.
+# Do not add per-user proxy URLs here.
+
+[trading]
+allow_market_reentry = false
+
+[trading.market_types]
+enabled_types = ["15m"]
+enabled_assets = ["BTC"]
+
+[trading.buy_execution]
+order_type = "limit"
+pricing_strategy = "midpoint"
+slippage_cents = 0
+
+[trading.sell_execution]
+order_type = "market"
+pricing_strategy = "cross_spread"
+slippage_cents = 5
+
+[[trading.buy_triggers]]
+market_types = ["15m"]
+assets = ["BTC"]
+time_left_min = 120
+time_left_max = 900
+rev_prob_max = 0.3
+price_max = 70
+quartiles = [1, 2]
+
+[[trading.sell_triggers]]
+time_left_min = 1
+require_price_below_target = true
+quartiles = [1, 2, 3, 4]
+
+[analysis]
+days_to_analyze = 120
+erase_cache = true
+assets = ["BTC"]
+sampling_frequency = 1.0

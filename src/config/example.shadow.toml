@@ -1,0 +1,54 @@
+# Shadow mode uses production reads and the normal decision pipeline,
+# but it blocks live order, cancel, modify, claim, and webhook side effects.
+
+[mode]
+mode = "shadow"
+dry_run = false
+shadow = true
+canary = false
+shadow_initial_balance = 1000
+current_shadow_balance = 1000
+
+[execution]
+trade_size = 10
+trade_size_type = "fixed"
+trade_size_percent = 5
+# Polymarket connectivity is operator-managed.
+# Do not add per-user proxy URLs here.
+
+[trading]
+allow_market_reentry = false
+
+[trading.market_types]
+enabled_types = ["15m", "1h"]
+enabled_assets = ["BTC", "ETH"]
+
+[trading.buy_execution]
+order_type = "limit"
+pricing_strategy = "midpoint"
+slippage_cents = 0
+
+[trading.sell_execution]
+order_type = "market"
+pricing_strategy = "cross_spread"
+slippage_cents = 5
+
+[[trading.buy_triggers]]
+market_types = ["15m", "1h"]
+assets = ["BTC", "ETH"]
+time_left_min = 120
+time_left_max = 900
+rev_prob_max = 0.3
+price_max = 70
+quartiles = [1, 2]
+
+[[trading.sell_triggers]]
+time_left_min = 1
+require_price_below_target = true
+quartiles = [1, 2, 3, 4]
+
+[analysis]
+days_to_analyze = 120
+erase_cache = true
+assets = ["BTC", "ETH"]
+sampling_frequency = 1.0

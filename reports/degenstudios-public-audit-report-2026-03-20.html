@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DegenStudios Public Audit Report - DegenScalper - March 20, 2026</title>
+  <style>
+    :root {
+      --bg: #05070a;
+      --bg-2: #0a0f14;
+      --panel: rgba(10, 16, 22, 0.94);
+      --panel-2: rgba(14, 22, 30, 0.98);
+      --line: rgba(129, 151, 176, 0.24);
+      --line-2: rgba(129, 151, 176, 0.45);
+      --text: #eef6ff;
+      --muted: #94a9be;
+      --green: #45f58d;
+      --red: #ff6b79;
+      --amber: #ffc259;
+      --blue: #65c9ff;
+      --cyan: #8be9ff;
+      --shadow: 0 28px 72px rgba(0, 0, 0, 0.38);
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top left, rgba(101, 201, 255, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(69, 245, 141, 0.08), transparent 30%),
+        linear-gradient(180deg, #05070a 0%, #030507 100%);
+      color: var(--text);
+      font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+      font-size: 11.2px;
+      line-height: 1.52;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.34;
+    }
+
+    main {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 24px 22px 34px;
+    }
+
+    .cover {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 30px 26px;
+      margin-bottom: 18px;
+      border: 1px solid var(--line-2);
+      background:
+        linear-gradient(135deg, rgba(101, 201, 255, 0.07), rgba(69, 245, 141, 0.06)),
+        var(--panel-2);
+      box-shadow: var(--shadow);
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -80px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(69, 245, 141, 0.14), transparent 68%);
+      filter: blur(8px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--cyan);
+    }
+
+    .brand .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      box-shadow: 0 0 18px rgba(101, 201, 255, 0.6);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 31px;
+      line-height: 1.08;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 16px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 9.4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .chip::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: currentColor;
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .green { color: var(--green); }
+    .amber { color: var(--amber); }
+    .blue { color: var(--blue); }
+    .red { color: var(--red); }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-card, .panel, .mini {
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .meta-card {
+      padding: 12px 14px;
+    }
+
+    .meta-label {
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .meta-value {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel {
+      padding: 16px 16px 14px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
+    }
+
+    .mini {
+      padding: 12px 13px;
+    }
+
+    h2, h3, h4 {
+      margin: 0 0 10px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h2 { font-size: 12.5px; }
+    h3 { font-size: 11.2px; }
+    h4 { font-size: 10.3px; }
+
+    p { margin: 0 0 10px; }
+    ul { margin: 8px 0 0 18px; padding: 0; }
+    li { margin: 0 0 7px; }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin: 20px 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 9.8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .kpi-value {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 10.4px;
+    }
+
+    .table th, .table td {
+      border: 1px solid var(--line);
+      padding: 8px 9px;
+      vertical-align: top;
+    }
+
+    .table th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      text-align: left;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+      margin-top: 24px;
+    }
+
+    .footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 9.4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="cover">
+      <div class="brand"><span class="dot"></span>DegenStudios</div>
+      <h1>Public Code, Security & Operational Audit Report</h1>
+      <p class="subtitle">
+        Public-release edition of the DegenScalper audit. This version is intentionally written to be shareable:
+        it covers security posture, codebase composition, wallet protection, operational safety, hosted verification,
+        and negative-findings review for backdoor indicators, while omitting proprietary trading heuristics,
+        private identifiers, and confidential implementation thresholds.
+      </p>
+
+      <div class="chips">
+        <span class="chip green">Public Edition</span>
+        <span class="chip green">Remediation Included</span>
+        <span class="chip green">Hosted Verification Included</span>
+        <span class="chip amber">Proprietary Logic Redacted</span>
+      </div>
+
+      <div class="meta">
+        <div class="meta-card">
+          <div class="meta-label">Prepared For</div>
+          <div class="meta-value">DegenStudios</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Project</div>
+          <div class="meta-value">DegenScalper</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Audit Date</div>
+          <div class="meta-value">March 20, 2026</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Public Verdict</div>
+          <div class="meta-value">No unresolved critical or high code-level findings in scope after remediation</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Executive Summary</h2>
+        <p>
+          The DegenScalper codebase and linked Supabase project were reviewed across source code, database migrations,
+          edge-function behavior, wallet handling, fee logic, runtime isolation, market-data freshness, and public-facing
+          integrations. The previously identified high-impact issues were remediated and then re-verified locally and on
+          the linked hosted project.
+        </p>
+        <p>
+          From a public-risk perspective, the most important outcome is that the platform now demonstrates materially
+          stronger control over secret storage, wallet custody boundaries, runtime isolation, fee accounting, webhook
+          handling, and operational observability. The audit also found no indicators of hidden remote control,
+          covert data exfiltration, or shell-execution backdoors in the reviewed first-party code.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Public Disclosure Note</h2>
+        <p>
+          This report is intentionally high-level. It does not publish proprietary strategy logic, live trading trigger
+          thresholds, user identifiers, credential values, or sensitive operational instructions. The goal is to provide
+          credible public assurance without disclosing material that would weaken the system or expose intellectual
+          property.
+        </p>
+        <p>
+          Where strong claims would require over-disclosure, this report uses verified summary statements instead of
+          low-level code walkthroughs.
+        </p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Audit Scope</h2>
+      <div class="grid-3">
+        <div class="mini">
+          <h3>Code Review</h3>
+          <ul>
+            <li>Frontend application code</li>
+            <li>Supabase edge functions</li>
+            <li>Shared security helpers</li>
+            <li>Database migrations and policies</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h3>Operational Review</h3>
+          <ul>
+            <li>Hosted Supabase migration state</li>
+            <li>Edge-function deployment status</li>
+            <li>Directional market-data freshness</li>
+            <li>Encrypted-at-rest verification</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h3>Security Review</h3>
+          <ul>
+            <li>Wallet protection model</li>
+            <li>Secret handling boundaries</li>
+            <li>Backdoor/red-flag pattern scan</li>
+            <li>Access control and runtime isolation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <h2>Codebase Composition</h2>
+      <span>Measured During Audit</span>
+    </div>
+
+    <section class="panel">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Observed Count</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>All files including dependencies</td>
+            <td><strong>13,817</strong></td>
+            <td>Repository-wide file count including <code>node_modules</code>.</td>
+          </tr>
+          <tr>
+            <td>All files excluding dependencies / build / backup</td>
+            <td><strong>215</strong></td>
+            <td>Operational repo footprint after excluding dependency, build, and backup directories.</td>
+          </tr>
+          <tr>
+            <td>Code files including dependencies</td>
+            <td><strong>9,765</strong></td>
+            <td>Includes TypeScript, JavaScript, JSON, SQL, CSS, HTML, Markdown, and config formats.</td>
+          </tr>
+          <tr>
+            <td>Code files excluding dependencies / build / backup</td>
+            <td><strong>196</strong></td>
+            <td>First-party + project-owned code and config files.</td>
+          </tr>
+          <tr>
+            <td>First-party code files</td>
+            <td><strong>163</strong></td>
+            <td>Files in <code>src</code>, <code>supabase</code>, <code>tests</code>, and report assets.</td>
+          </tr>
+          <tr>
+            <td>Approximate code lines including dependencies</td>
+            <td><strong>2,324,016</strong></td>
+            <td>Shows the size of the full installed code footprint.</td>
+          </tr>
+          <tr>
+            <td>Approximate code lines excluding dependencies / build / backup</td>
+            <td><strong>51,566</strong></td>
+            <td>Project-controlled code and configuration volume.</td>
+          </tr>
+          <tr>
+            <td>Approximate first-party code lines</td>
+            <td><strong>44,038</strong></td>
+            <td>Primary product/application logic under active review scope.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        These counts are approximate line-based metrics, intended for codebase sizing and audit-scope disclosure rather
+        than legal accounting. The line totals were measured directly during the audit.
+      </p>
+    </section>
+
+    <div class="section-title page-break">
+      <h2>Security & Safety Posture</h2>
+      <span>Public Summary</span>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Wallet Protection</h2>
+        <ul>
+          <li>Wallet custody is server-vaulted rather than stored as a casual browser secret.</li>
+          <li>The audit confirmed a dual-control export model: the bot can use the wallet server-side, while private-key export requires two user-defined passwords.</li>
+          <li>The first-party vaulting layer uses modern cryptographic primitives, including PBKDF2 and AES-GCM, with master-key-backed server-side protection.</li>
+          <li>Wallet replacement flows reset live trading credentials and stop the bot until the wallet is re-enabled through the supported account flow.</li>
+          <li>No evidence was found of silent private-key transmission to undeclared third parties.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Database & Secret Storage</h2>
+        <ul>
+          <li>Primary user-scoped tables are protected by Supabase row-level security policies defined in migrations.</li>
+          <li>Discord webhook URLs are encrypted at rest.</li>
+          <li>Cached Polymarket API secret/passphrase values are encrypted at rest.</li>
+          <li>Hosted state checks confirmed encrypted webhook rows in the linked project.</li>
+          <li>Singleton configuration safeguards are in place for shared platform configuration.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Runtime Isolation & Safety</h2>
+        <ul>
+          <li>The product supports multiple runtime modes, including operator-only protected modes. Public naming for restricted internal modes is intentionally omitted in this edition.</li>
+          <li>Protected runtime access is fail-closed and backed by both application logic and database enforcement.</li>
+          <li>Shadow-style simulation and constrained rollout behavior exist to reduce blast radius during staged operation.</li>
+          <li>Runtime/session safety was strengthened so an active bot session is not silently skipped because of stale config state.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Fee & Accounting Safety</h2>
+        <ul>
+          <li>The fee policy is fixed at 0.1% for applicable actions and now produces consistent accounting in live and simulated paths.</li>
+          <li>Fee destination routing is configurable through project secrets instead of being effectively frozen in code.</li>
+          <li>Live trade-fee transfer failures now trigger safer fail-closed handling instead of being silently tolerated.</li>
+          <li>Closed-trade and position-level P&amp;L is now net of applied fees, and paper-mode balance modeling was corrected accordingly.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="section-title">
+      <h2>Backdoor & Exfiltration Review</h2>
+      <span>Evidence-Based Negative Findings</span>
+    </div>
+
+    <section class="panel">
+      <p>
+        A public claim of “proof of no backdoors” must be worded carefully. Absolute mathematical proof would require a
+        much stronger formal-verification scope than this engagement. What this audit <strong>can</strong> state is that
+        no indicators of intentional backdoors were found in the reviewed first-party code or linked hosted environment.
+      </p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Review Area</th>
+            <th>Result</th>
+            <th>Public Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dynamic code execution</td>
+            <td class="green">No indicators found</td>
+            <td>No first-party matches were found for common hidden-execution red flags such as <code>eval</code>, <code>new Function</code>, or shell-process invocation patterns in the reviewed application code.</td>
+          </tr>
+          <tr>
+            <td>Shell/process execution</td>
+            <td class="green">No indicators found</td>
+            <td>No first-party code paths were identified that silently spawn OS shell commands as part of product runtime behavior.</td>
+          </tr>
+          <tr>
+            <td>Browser secret persistence</td>
+            <td class="green">No indicators found</td>
+            <td>No evidence was found that wallet private keys or comparable secrets are casually persisted to browser storage such as localStorage, sessionStorage, IndexedDB, or cookies.</td>
+          </tr>
+          <tr>
+            <td>Secret logging</td>
+            <td class="green">No indicators found</td>
+            <td>No matches were found suggesting first-party console logging of wallet private keys, seed phrases, webhook secrets, or API passphrases.</td>
+          </tr>
+          <tr>
+            <td>Undeclared outbound endpoints</td>
+            <td class="green">No unexplained indicators found</td>
+            <td>Observed runtime integrations aligned with expected platform vendors and public data sources: Supabase, Polymarket, Discord, public market-data providers, AI analysis infrastructure, and payment-provider services.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        This is an evidence-based negative-finding review, not a claim of impossible certainty. For public assurance
+        purposes, it is appropriate to state that the audit found <strong>no backdoor indicators</strong> in scope.
+      </p>
+    </section>
+
+    <div class="section-title">
+      <h2>Functional & Operational Review</h2>
+      <span>Public Summary</span>
+    </div>
+
+    <div class="grid-3">
+      <section class="mini">
+        <h3>Live Trading</h3>
+        <ul>
+          <li>Live balance headroom checks are in place before buy execution.</li>
+          <li>Proxy-wallet relayer credentials are configured at the project level.</li>
+          <li>Session-safety logic prevents silent worker skipping under stale config state.</li>
+        </ul>
+      </section>
+      <section class="mini">
+        <h3>Paper Trading</h3>
+        <ul>
+          <li>Paper and shadow-style runs now model fees instead of overstating performance.</li>
+          <li>Manual simulated close flows were updated to align with the same accounting policy.</li>
+          <li>Open-position P&amp;L presentation was corrected to reflect applied costs.</li>
+        </ul>
+      </section>
+      <section class="mini">
+        <h3>Market Analysis</h3>
+        <ul>
+          <li>Directional UP and DOWN quotes are now sourced independently.</li>
+          <li>Hosted snapshot confirmed fresh rows with directional best bid / ask fields present.</li>
+          <li>One-second polling cadence remains active in the server-side market worker.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="grid-3">
+      <section class="mini">
+        <h3>Wallet & API Handling</h3>
+        <ul>
+          <li>Generated-wallet trading access is still tied to the supported account flow.</li>
+          <li>Blind trust in manually entered funder addresses was removed from the authoritative server path.</li>
+          <li>Encrypted-at-rest caching is used for derived API credentials.</li>
+        </ul>
+      </section>
+      <section class="mini">
+        <h3>Claims & Winnings</h3>
+        <ul>
+          <li>Duplicate active claims are blocked more safely.</li>
+          <li>Claim records now carry clearer failure visibility when auxiliary fee transfer fails.</li>
+          <li>Public report intentionally omits strategy-specific claim timing details.</li>
+        </ul>
+      </section>
+      <section class="mini">
+        <h3>Discord & Reporting</h3>
+        <ul>
+          <li>Webhook URLs are encrypted at rest.</li>
+          <li>Browser-side direct secret handling was removed.</li>
+          <li>Hourly delivery now checks for webhook rejection instead of assuming success.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="section-title page-break">
+      <h2>Hosted Verification Snapshot</h2>
+      <span>Linked Supabase Project</span>
+    </div>
+
+    <section class="panel">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Observed Public Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Database availability</td>
+            <td>Linked project reachable and migrations aligned through the latest remediation migration used in this audit.</td>
+          </tr>
+          <tr>
+            <td>Edge-function posture</td>
+            <td>Hosted project showed <strong>11 active edge functions</strong> during the final verification snapshot.</td>
+          </tr>
+          <tr>
+            <td>Shared configuration integrity</td>
+            <td>Singleton <code>platform_config</code> shape verified.</td>
+          </tr>
+          <tr>
+            <td>Encrypted webhook storage</td>
+            <td>Hosted webhook rows were confirmed in encrypted-at-rest form.</td>
+          </tr>
+          <tr>
+            <td>Live session presence</td>
+            <td>A live hosted bot session was observed during the verification window, confirming active runtime use.</td>
+          </tr>
+          <tr>
+            <td>Directional quote freshness</td>
+            <td>Fresh market rows contained separate UP and DOWN pricing plus directional order-book fields.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="section-title">
+      <h2>Verification Methods</h2>
+      <span>How Findings Were Supported</span>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Local Validation</h2>
+        <ul>
+          <li><code>npm run typecheck</code> passed</li>
+          <li><code>npm run lint</code> passed</li>
+          <li><code>npm test</code> passed</li>
+          <li><code>npm run build</code> passed</li>
+          <li>Targeted pattern scans were run for dynamic execution, shell execution, browser-side secret persistence, and suspicious secret logging</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>Hosted Validation</h2>
+        <ul>
+          <li><code>npx supabase db push</code> applied the latest remediation migration</li>
+          <li><code>npx supabase migration list</code> confirmed alignment</li>
+          <li><code>npx supabase functions deploy trading-worker --use-api</code> updated the hosted worker</li>
+          <li><code>npx supabase functions list</code> verified active function inventory</li>
+          <li>Service-role REST verification confirmed encryption status, singleton config, and directional live-market rows</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="section-title">
+      <h2>Limitations & Residual Notes</h2>
+      <span>Publicly Safe Disclosure</span>
+    </div>
+
+    <section class="panel">
+      <ul>
+        <li>
+          This audit did not execute live user-affecting trades, live claims, or live Discord notifications as part of
+          evidence gathering, because those actions would create external side effects.
+        </li>
+        <li>
+          Cross-system fee handling can be made materially safer and more transparent, but not perfectly atomic across
+          independent external execution boundaries without introducing different tradeoffs. The remediated design now
+          favors explicit recording, retries, safer runtime behavior, and accurate accounting.
+        </li>
+        <li>
+          The frontend production build still emits a large bundle-size warning. This is a performance optimization
+          opportunity, not a public security finding.
+        </li>
+        <li>
+          Public-report redactions were applied intentionally to avoid disclosing confidential trading logic and
+          sensitive operational specifics.
+        </li>
+      </ul>
+    </section>
+
+    <div class="section-title">
+      <h2>Final Public Conclusion</h2>
+      <span>Shareable Verdict</span>
+    </div>
+
+    <section class="panel">
+      <p>
+        Based on the reviewed first-party code, database migrations, hosted function state, security-helper design,
+        negative-findings scans, and post-remediation verification, DegenScalper presents as a substantially improved and
+        professionally hardened platform. The audit did not identify unresolved critical or high code-level issues within
+        the reviewed public scope after remediation.
+      </p>
+      <p>
+        The project now demonstrates credible wallet-custody protections, encrypted secret handling, runtime isolation,
+        accurate accounting behavior, and an absence of observed backdoor indicators in the audited first-party code.
+      </p>
+    </section>
+
+    <div class="footer">
+      DegenStudios • DegenScalper Public Audit Report • March 20, 2026
+    </div>
+  </main>
+</body>
+</html>

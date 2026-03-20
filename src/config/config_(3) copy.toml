@@ -1,0 +1,170 @@
+# ============================================================================
+# CryptoScalper Configuration
+# ============================================================================
+
+# ============================================================================
+# Polymarket Credentials
+# ============================================================================
+[credentials]
+# Generate and store your wallet in the app's secure wallet vault instead of placing
+# raw private keys in config files.
+# Your Ethereum wallet address (42 characters including 0x)
+poly_funder = ""
+
+# Set to true if using a Gnosis Safe Multisig wallet instead of the default Proxy wallet
+gnosis_safe_proxy = false
+
+# ============================================================================
+# Trading Mode
+# ============================================================================
+[mode]
+# Set to true for paper trading (no real orders), false for live trading
+dry_run = false
+# Initial wallet balance for dry run mode (in USDC)
+# If not set or commented out, will fetch actual USDC balance from your wallet address
+# dry_run_initial_balance = 1000.0
+
+# ============================================================================
+# Trade Execution
+# ============================================================================
+[execution]
+# Number of contracts to trade per execution (minimum 1 for market, 5 for limit)
+trade_size = 10
+
+
+# ============================================================================
+# Trading Configuration
+# ============================================================================
+[trading]
+
+# Allow re-entering a market after selling early
+# Set to true to allow buying back into a market after an early exit
+# Set to false to prevent re-entry (one trade per market only)
+allow_market_reentry = false
+
+# Market types to trade (options: "5m", "15m", "1h", "4h")
+[trading.market_types]
+enabled_types = ["5m", "15m", "1h"]
+enabled_assets = ["BTC", "ETH", "SOL", "XRP"]  # Which cryptocurrencies to trade
+
+# Buy order execution settings
+[trading.buy_execution]
+order_type = "limit"           # "market" or "limit"
+pricing_strategy = "midpoint" # "midpoint", "best_price", or "cross_spread"
+slippage_cents = 0              # Willing to pay X cents more than calculated price
+
+# Sell order execution settings
+[trading.sell_execution]
+order_type = "market"           # "market" or "limit"
+pricing_strategy = "cross_spread" # "midpoint", "best_price", or "cross_spread"
+slippage_cents = 5              # Willing to sell for X cents less than calculated price
+
+# Buy triggers (OR logic between triggers, AND logic within each trigger)
+# All conditions in a trigger must be true for it to activate
+# If any trigger activates, a buy is executed
+# Note: If market_types is not specified, trigger applies to all enabled market types
+# Note: If assets is not specified, trigger applies to all enabled assets
+
+# Example: Low entry scalping strategy (BTC and ETH only, 5m/15m/1h markets)
+[[trading.buy_triggers]]
+market_types = ["5m", "15m", "1h"]       # Only apply to 5m, 15m, 1h markets
+assets = ["BTC", "ETH"]                  # Only apply to BTC and ETH markets
+time_left_min = 120                      # At least 2 minutes remaining
+time_left_max = 900                      # Less than 10 minutes remaining
+rev_prob_max = 0.3                       # Reversal probability < 30%
+price_max = 70                           # Price < 70 cents (not locked in)
+pct_change_min = 0.01                    # Price moved at least 0.01% in our direction
+require_price_above_target = true        # Current price > target price (for Up positions)
+require_price_vs_prob_margin = true      # (100 - price) > rev_prob * 100
+quartiles = [1, 2]                       # Only buy in low/mid-low volatility (Q1, Q2)
+
+# Example: Aggressive strategy for SOL and XRP only
+# [[trading.buy_triggers]]
+# assets = ["SOL", "XRP"]                  # Only SOL and XRP (all market types since market_types not specified)
+# time_left_min = 60
+# time_left_max = 600
+# rev_prob_max = 0.4
+# price_max = 80
+# require_price_above_target = true
+
+
+# Sell triggers (OR logic between triggers, AND logic within each trigger)
+# Use these to exit positions early if conditions change
+# Note: If market_types is not specified, trigger applies to all enabled market types
+# Note: If assets is not specified, trigger applies to all enabled assets
+# Note: Quartile filters are optional for sell triggers - use them to sell only in specific volatility conditions
+
+# Example: Direction reversed (applies to all market types and all assets)
+[[trading.sell_triggers]]
+time_left_min = 1
+require_price_below_target = true        # Current price < target (direction reversed for Up position)
+quartiles = [1, 2, 3, 4]   
+
+# Example: High reversal probability (BTC and ETH only)
+[[trading.sell_triggers]]
+market_types = ["5m", "15m", "1h"]       # Only apply to 5m, 15m, 1h markets
+assets = ["BTC", "ETH"]                  # Only apply to BTC and ETH
+time_left_min = 1
+rev_prob_min = 0.4                       # Reversal probability > 40%
+quartiles = [1, 2, 3, 4]   
+
+# Example: Stop loss - 10% loss from entry price (all assets)
+[[trading.sell_triggers]]
+market_types = ["5m", "15m", "1h"]       # Only apply to 5m, 15m, 1h markets
+time_left_min = 1
+stop_loss_pct = 0.1                      # Sell if price drops 10% below entry
+
+# Example: Take profit - 10% gain from entry price (SOL only)
+[[trading.sell_triggers]]
+market_types = ["5m", "15m", "1h"]       # Only apply to 5m, 15m, 1h markets
+assets = ["SOL"]                         # Only apply to SOL markets
+time_left_min = 1
+take_profit_pct = 0.1                    # Sell if price rises 10% above entry
+
+# Example: Stop loss in cents - lose 5 cents from entry
+[[trading.sell_triggers]]
+market_types = ["5m", "15m", "1h"]       # Only apply to 5m, 15m, 1h markets
+time_left_min = 1
+stop_loss_cents = 5.0                    # Sell if price drops 5 cents below entry
+
+# Example: Take profit in cents - gain 10 cents from entry
+[[trading.sell_triggers]]
+market_types = ["5m", "15m", "1h"]       # Only apply to 5m, 15m, 1h markets
+time_left_min = 1
+take_profit_cents = 10.0                 # Sell if price rises 10 cents above entry
+
+
+# ============================================================================
+# Price Analysis
+# ============================================================================
+[analysis]
+# Number of days of historical data to analyze
+days_to_analyze = 120
+
+# Whether to clear cache and re-fetch/re-analyze data
+erase_cache = true
+
+# Assets to analyze (supported: BTC, ETH, SOL, XRP)
+assets = ["BTC", "ETH", "SOL", "XRP"]
+
+# Sampling frequency (0.0 to 1.0)
+# 1.0 = use all data points, 0.1 = randomly sample 10% of points for faster analysis
+sampling_frequency = 1.0
+
+# Analysis intervals configuration
+# Each interval will be analyzed separately with its own parameters
+[[analysis.intervals]]
+name = "1s"
+max_time_window = 60      # seconds
+step_size = 1              # calculate probabilities every 5 seconds
+max_pct_change = 1.0
+pct_step = 0.01
+plot_thresholds = [0.5, 0.2, 0.1, 0.05, 0.01]
+
+[[analysis.intervals]]
+name = "1m"
+max_time_window = 60       # minutes  
+step_size = 1              # calculate probabilities every 1 minute
+max_pct_change = 5.0
+pct_step = 0.01
+plot_thresholds = [5, 2, 1, 0.5, 0.1, 0.05]

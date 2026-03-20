@@ -1,0 +1,2 @@
+DegenScalper
+"# degenscalper-v2" 

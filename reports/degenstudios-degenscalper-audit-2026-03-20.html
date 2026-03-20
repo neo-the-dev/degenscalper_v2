@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DegenStudios - DegenScalper Audit Report - March 20, 2026</title>
+  <style>
+    :root {
+      --bg: #05070a;
+      --bg-alt: #0a0f14;
+      --panel: rgba(12, 18, 24, 0.92);
+      --panel-strong: rgba(16, 24, 32, 0.98);
+      --line: rgba(112, 137, 161, 0.28);
+      --line-strong: rgba(112, 137, 161, 0.5);
+      --text: #edf5ff;
+      --muted: #8fa4ba;
+      --green: #41f08a;
+      --red: #ff6d7a;
+      --amber: #ffbf57;
+      --blue: #5bc2ff;
+      --cyan: #7ce7ff;
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top left, rgba(91, 194, 255, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(65, 240, 138, 0.08), transparent 30%),
+        linear-gradient(180deg, #06090d 0%, #040608 100%);
+      color: var(--text);
+      font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+      font-size: 11.25px;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.35;
+    }
+
+    .report {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 26px 22px 34px;
+    }
+
+    .cover {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 28px 24px;
+      border: 1px solid var(--line-strong);
+      background:
+        linear-gradient(135deg, rgba(91, 194, 255, 0.08), rgba(65, 240, 138, 0.06)),
+        var(--panel-strong);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -60px auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(65, 240, 138, 0.12), transparent 68%);
+      filter: blur(6px);
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--cyan);
+      font-size: 10px;
+    }
+
+    .brand-mark .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      box-shadow: 0 0 18px rgba(91, 194, 255, 0.55);
+    }
+
+    .title {
+      margin: 0 0 10px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 31px;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .meta-card,
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .meta-card {
+      padding: 12px 14px;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 9px;
+      margin-bottom: 6px;
+    }
+
+    .meta-value {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .meta-value.small {
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel {
+      padding: 16px 16px 14px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
+    }
+
+    .panel h2,
+    .panel h3 {
+      margin: 0 0 10px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .panel h2 {
+      font-size: 12.5px;
+    }
+
+    .panel h3 {
+      font-size: 11.5px;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .chip::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: currentColor;
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .chip.green { color: var(--green); }
+    .chip.red { color: var(--red); }
+    .chip.amber { color: var(--amber); }
+    .chip.blue { color: var(--blue); }
+
+    ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    li {
+      margin: 0 0 7px;
+    }
+
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      margin: 20px 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 13px;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 10px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 10.5px;
+    }
+
+    .table th,
+    .table td {
+      border: 1px solid var(--line);
+      padding: 8px 9px;
+      vertical-align: top;
+    }
+
+    .table th {
+      text-align: left;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 9px;
+    }
+
+    .good { color: var(--green); font-weight: 600; }
+    .warn { color: var(--amber); font-weight: 600; }
+    .bad { color: var(--red); font-weight: 600; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 12px 13px;
+    }
+
+    .mini h3 {
+      margin: 0 0 8px;
+      font-size: 10.5px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .kpi {
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+    }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 9.5px;
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <main class="report">
+    <section class="cover">
+      <div class="brand-row">
+        <div>
+          <div class="brand-mark"><span class="dot"></span>DegenStudios</div>
+          <h1 class="title">DegenScalper<br>Security & Functional Audit</h1>
+          <p class="subtitle">
+            Full remediation-and-verification report covering bot safety, Supabase database posture,
+            live and paper trading flows, Polymarket wallet handling, proxy routing, market analysis updates,
+            protected runtime modes, Discord notifications, fees, claims, and operational readiness.
+          </p>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <span class="chip green">Critical Remediations Applied</span>
+        <span class="chip green">Database Aligned</span>
+        <span class="chip green">Hosted Functions Verified</span>
+        <span class="chip amber">Residual Design Notes Included</span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="meta-label">Audit Date</div>
+          <div class="meta-value">March 20, 2026</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Company</div>
+          <div class="meta-value">DegenStudios</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Project</div>
+          <div class="meta-value">DegenScalper</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Verdict</div>
+          <div class="meta-value small">No unresolved critical or high code-level findings detected after remediation</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Executive Summary</h2>
+        <p>
+          The audited repository and linked Supabase project were remediated and re-verified. The major issues from the
+          earlier review were addressed: fee handling now models 0.1% consistently, fee destination is configurable by
+          project secret, runtime/session desynchronization was hardened, market data now stores directional UP and DOWN
+          quotes independently, Discord webhooks and cached Polymarket API credentials are encrypted at rest, duplicate
+          claim protection was strengthened, and paper-mode accounting now reflects modeled fees instead of overstating
+          performance.
+        </p>
+        <p>
+          Local validation passed for type-checking, linting, tests, and production build. The linked Supabase project
+          is aligned through migration <strong>20260320123000</strong>, and the remediated <strong>trading-worker</strong>
+          deployment is active. Hosted data confirmed a singleton <code>platform_config</code> row, encrypted webhook
+          rows, an active live bot session, and fresh market rows with directional order-book fields present.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Audit Scope</h2>
+        <ul>
+          <li>Bot safety, secret handling, runtime isolation, and failure behavior</li>
+          <li>Supabase schema, migrations, row policies, encrypted-at-rest data, and scheduler readiness</li>
+          <li>Live trading, paper trading, claims, fee collection, P&amp;L, balances, and position lifecycle integrity</li>
+          <li>Polymarket API credential flow, funder/proxy wallet resolution, and generated-wallet usage</li>
+          <li>Live market analysis cadence and directional quote freshness for UP and DOWN pricing</li>
+          <li>Protected runtime modes limited to Root, Girth, and NEO</li>
+          <li>Discord real-time notifications and hourly reporting</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel section">
+      <h2>Overall Status</h2>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-value good">PASS</div>
+          <div class="kpi-label">Typecheck</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value good">PASS</div>
+          <div class="kpi-label">Lint</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value good">PASS</div>
+          <div class="kpi-label">Tests</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value good">PASS</div>
+          <div class="kpi-label">Build</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <h2>Remediations Implemented</h2>
+      <span>Code, Database, Hosted Runtime</span>
+    </div>
+
+    <div class="cards">
+      <section class="mini">
+        <h3>1. Fee System & Accounting</h3>
+        <ul>
+          <li>Kept fee percentage fixed at <strong>0.1%</strong> for buys, sells, and claims.</li>
+          <li>Moved fee recipient routing to the project secret <code>PLATFORM_FEE_WALLET</code> with validation and fallback.</li>
+          <li>Added retry logic for live fee transfers and fail-closed session halting for live/canary trade fee failures.</li>
+          <li>Corrected closed-trade and position P&amp;L to be net of applied buy/sell fees.</li>
+          <li>Added modeled-fee handling for dry-run and shadow runtimes so paper performance no longer ignores fees.</li>
+        </ul>
+      </section>
+
+      <section class="mini">
+        <h3>2. Live Market Analysis</h3>
+        <ul>
+          <li>Reworked directional pricing so UP and DOWN quotes use their own best bid / ask data instead of stale complement logic.</li>
+          <li>Stored directional quote fields in <code>raw_data</code> and verified hosted rows contain <code>upBestBid</code>, <code>upBestAsk</code>, <code>downBestBid</code>, and <code>downBestAsk</code>.</li>
+          <li>Kept the one-second worker cadence while improving quote source accuracy.</li>
+        </ul>
+      </section>
+
+      <section class="mini">
+        <h3>3. Runtime Safety & Protected Modes</h3>
+        <ul>
+          <li>Hardened active-session processing so live sessions are not silently skipped when config state is stale.</li>
+          <li>Maintained protected runtime allowlisting for Root, Girth, and NEO across frontend, edge functions, and database trigger enforcement.</li>
+          <li>Added safer session halting when runtime-critical persistence or fee collection fails.</li>
+        </ul>
+      </section>
+
+      <section class="mini">
+        <h3>4. Secrets & Webhooks</h3>
+        <ul>
+          <li>Encrypted Discord webhook URLs at rest and removed direct browser-side webhook posting/storage.</li>
+          <li>Encrypted Polymarket API secret/passphrase cache values at rest with a scoped server-side helper.</li>
+          <li>Hardened hourly Discord delivery so webhook failures are detected instead of silently marked successful.</li>
+        </ul>
+      </section>
+
+      <section class="mini">
+        <h3>5. Funder, Wallet, Proxy, Claims</h3>
+        <ul>
+          <li>Made discovered Polymarket funder/proxy resolution authoritative over blind manual override.</li>
+          <li>Added proxy validation cache TTL so transient proxy failures do not poison an edge instance indefinitely.</li>
+          <li>Strengthened claim idempotency with duplicate-active-claim protection and safer repeat handling.</li>
+        </ul>
+      </section>
+
+      <section class="mini">
+        <h3>6. Database Cleanup</h3>
+        <ul>
+          <li>Added migration <strong>20260320123000</strong> to support simulated fees and reconcile paper balances.</li>
+          <li>Kept <code>platform_config</code> constrained to a singleton row.</li>
+          <li>Backfilled net accounting logic and prevented duplicate active claims by condition.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="section-title page-break">
+      <h2>Area-by-Area Audit Result</h2>
+      <span>Post-Remediation</span>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Status</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bot safety & failure handling</td>
+          <td class="good">Pass</td>
+          <td>Live runtime now halts when trade-fee transfer retries exhaust; persistence failures no longer allow silent continuation in the main worker path.</td>
+        </tr>
+        <tr>
+          <td>Database & secret storage</td>
+          <td class="good">Pass</td>
+          <td>Wallet vault remains hardened; Discord webhook URLs and Polymarket API cache values are encrypted at rest; migrations are aligned through 20260320123000.</td>
+        </tr>
+        <tr>
+          <td>Live trading</td>
+          <td class="good">Pass</td>
+          <td>Live balance headroom is checked before buys, proxy-wallet relayer credentials are configured, and runtime/session desync no longer blocks the active worker path.</td>
+        </tr>
+        <tr>
+          <td>Paper / shadow trading</td>
+          <td class="good">Pass</td>
+          <td>Paper balances, manual simulated sells, open-position unrealized P&amp;L, and closed P&amp;L now model the same 0.1% fee policy.</td>
+        </tr>
+        <tr>
+          <td>Live market analysis</td>
+          <td class="good">Pass</td>
+          <td>Directional UP and DOWN prices are sourced independently and verified in hosted rows with directional order-book fields present.</td>
+        </tr>
+        <tr>
+          <td>Protected modes: Root / Girth / NEO</td>
+          <td class="good">Pass</td>
+          <td>Allowlist enforcement is active in frontend logic, edge functions, tests, and database-level protection.</td>
+        </tr>
+        <tr>
+          <td>Wallet API fetching & generated-wallet flow</td>
+          <td class="good">Pass</td>
+          <td>Trading access still derives from the generated wallet context; blind trust in manual funder input was removed from the primary server path.</td>
+        </tr>
+        <tr>
+          <td>Position tracking & P&amp;L</td>
+          <td class="good">Pass</td>
+          <td>Closed trade / position P&amp;L is net of applied fees, hourly reports subtract claim fees, and active unrealized P&amp;L now reflects paid buy fees.</td>
+        </tr>
+        <tr>
+          <td>Discord webhooks</td>
+          <td class="good">Pass</td>
+          <td>Webhook URLs are stored encrypted, browser-side secret exposure was removed, and delivery failures are no longer silently treated as success.</td>
+        </tr>
+        <tr>
+          <td>Claims & winnings</td>
+          <td class="good">Pass</td>
+          <td>Duplicate-active claim attempts are blocked, claim records are safer against repeats, and claim-fee failures are explicitly recorded for visibility.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">
+      <h2>Hosted Verification Snapshot</h2>
+      <span>Linked Supabase Project</span>
+    </div>
+
+    <section class="panel">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Observed State</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Remote migration alignment</td>
+            <td>Remote database aligned through <strong>20260320123000_model_simulated_runtime_fees_and_reconcile_balances.sql</strong>.</td>
+          </tr>
+          <tr>
+            <td>Worker deployment</td>
+            <td><strong>trading-worker</strong> deployed and active on March 20, 2026 at approximately <strong>01:24:29 UTC</strong>.</td>
+          </tr>
+          <tr>
+            <td><code>platform_config</code> integrity</td>
+            <td>Verified singleton row only.</td>
+          </tr>
+          <tr>
+            <td>Discord webhook encryption</td>
+            <td>Hosted webhook rows verified with <code>enc:v1:</code> encrypted values at rest.</td>
+          </tr>
+          <tr>
+            <td>Active live session state</td>
+            <td>One active hosted live bot session detected during the final audit snapshot.</td>
+          </tr>
+          <tr>
+            <td>Directional market rows</td>
+            <td>Fresh rows observed around <strong>2026-03-20 01:26:47 UTC</strong> with directional best bid / ask fields present for both UP and DOWN sides.</td>
+          </tr>
+          <tr>
+            <td>Paper/shadow fee backfill</td>
+            <td>No hosted dry-run or shadow trade history existed at snapshot time, so the new simulated-fee migration installed successfully but had no historical rows to backfill.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="section-title">
+      <h2>Verification Methods</h2>
+      <span>Local + Hosted</span>
+    </div>
+
+    <div class="cards">
+      <section class="mini">
+        <h3>Local Validation</h3>
+        <ul>
+          <li><code>npm run typecheck</code></li>
+          <li><code>npm run lint</code></li>
+          <li><code>npm test</code></li>
+          <li><code>npm run build</code></li>
+        </ul>
+      </section>
+
+      <section class="mini">
+        <h3>Hosted Validation</h3>
+        <ul>
+          <li><code>npx supabase db push</code></li>
+          <li><code>npx supabase migration list</code></li>
+          <li><code>npx supabase functions deploy trading-worker --use-api</code></li>
+          <li><code>npx supabase functions list</code></li>
+          <li>Direct REST verification with service-role credentials for project state checks</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="section-title">
+      <h2>Residual Considerations</h2>
+      <span>Non-Blocking</span>
+    </div>
+
+    <section class="panel">
+      <ul>
+        <li>
+          Trade-fee and claim-fee collection across Polymarket CLOB execution, relayer calls, and on-chain settlement
+          cannot be made perfectly atomic without introducing a different risk of charging before external execution
+          succeeds. The current remediation therefore focuses on explicit recording, retries, runtime halting for live
+          trade-fee failures, and accurate accounting instead of pretending full atomicity exists.
+        </li>
+        <li>
+          The frontend production build still emits a large-chunk warning (roughly 920 kB main bundle). This is a
+          performance optimization opportunity, not a security or trading-correctness defect.
+        </li>
+        <li>
+          No real live trades, real claims, or live Discord posts were executed during this audit because doing so would
+          create external user-facing side effects.
+        </li>
+      </ul>
+    </section>
+
+    <div class="section-title">
+      <h2>Final Conclusion</h2>
+      <span>Audit Verdict</span>
+    </div>
+
+    <section class="panel">
+      <p>
+        The DegenScalper codebase and linked Supabase environment are materially stronger after remediation. The earlier
+        high-impact findings around fee consistency, market-price freshness, plaintext-at-rest webhook/API secrets,
+        session/config desync, and paper-trading accuracy have been addressed. Based on the local verification suite and
+        hosted-state checks completed on March 20, 2026, the project does <strong>not</strong> currently present any
+        unresolved critical or high code-level findings in the audited scope.
+      </p>
+      <p>
+        Operationally, the platform is now in a substantially safer state for continued testing and managed production
+        use. The remaining notes are design constraints and optimization opportunities, not blockers.
+      </p>
+    </section>
+
+    <div class="footer">
+      DegenStudios • DegenScalper Audit Report • Prepared March 20, 2026
+    </div>
+  </main>
+</body>
+</html>
